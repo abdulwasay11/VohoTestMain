@@ -1,0 +1,50 @@
+{
+  "name": "vohotest",
+  "version": "1.0.0",
+  "description": "Multi-tenant SaaS module for Voho technical test",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "init-db": "node scripts/init-db.js"
+  },
+  "keywords": [
+    "saas",
+    "multi-tenant",
+    "nodejs",
+    "express",
+    "postgresql"
+  ],
+  "author": "Voho Engineering",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "helmet": "^7.1.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.5",
+    "sequelize": "^6.37.3",
+    "socket.io": "^4.7.5",
+    "winston": "^3.13.0",
+    "axios": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}

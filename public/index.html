@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voho SaaS Platform</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #e9f7ef;
+        border-radius: 4px;
+        display: none;
+      }
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+      .tenant-info {
+        background-color: #d1ecf1;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Voho SaaS Platform</h1>
+
+      <div class="tenant-info">
+        <h3>Current Tenant Information</h3>
+        <p><strong>Subdomain:</strong> <span id="subdomain">-</span></p>
+        <p><strong>Tenant Name:</strong> <span id="tenantName">-</span></p>
+      </div>
+
+      <div class="form-section">
+        <h2>User Registration</h2>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required />
+          </div>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+
+      <div class="form-section">
+        <h2>User Login</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div class="form-section">
+        <h2>Make Test Call</h2>
+        <form id="callForm">
+          <div class="form-group">
+            <label for="phoneNumber">Phone Number</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              placeholder="+1234567890"
+              required
+            />
+          </div>
+          <button type="submit">Make Call</button>
+        </form>
+      </div>
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <script>
+      // Get tenant information from subdomain
+      function getTenantInfo() {
+        const host = window.location.host;
+        const subdomain = host.split(".")[0];
+
+        document.getElementById("subdomain").textContent = subdomain;
+
+        // In a real app, you would fetch tenant info from the API
+        // For demo purposes, we'll just display the subdomain
+        document.getElementById("tenantName").textContent =
+          subdomain.charAt(0).toUpperCase() + subdomain.slice(1) + " Corp";
+      }
+
+      // Handle registration form submission
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = {
+            firstName: document.getElementById("firstName").value,
+            lastName: document.getElementById("lastName").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            subdomain: document.getElementById("subdomain").textContent,
+          };
+
+          try {
+            const response = await fetch("/api/auth/register", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              showResult(
+                `Registration successful! Welcome, ${data.user.firstName}!`,
+                "success"
+              );
+            } else {
+              showResult(`Registration failed: ${data.message}`, "error");
+            }
+          } catch (error) {
+            showResult(`Registration failed: ${error.message}`, "error");
+          }
+        });
+
+      // Handle login form submission
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = {
+            email: document.getElementById("loginEmail").value,
+            password: document.getElementById("loginPassword").value,
+          };
+
+          try {
+            const response = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              // Store token in localStorage for demo purposes
+              localStorage.setItem("token", data.token);
+              showResult(
+                `Login successful! Welcome back, ${data.user.firstName}!`,
+                "success"
+              );
+            } else {
+              showResult(`Login failed: ${data.message}`, "error");
+            }
+          } catch (error) {
+            showResult(`Login failed: ${error.message}`, "error");
+          }
+        });
+
+      // Handle call form submission
+      document
+        .getElementById("callForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const token = localStorage.getItem("token");
+          if (!token) {
+            showResult("Please login first to make a call", "error");
+            return;
+          }
+
+          const formData = {
+            phoneNumber: document.getElementById("phoneNumber").value,
+          };
+
+          try {
+            const response = await fetch("/api/vapi/call", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              showResult(
+                `Call initiated successfully! Call ID: ${data.call.id}`,
+                "success"
+              );
+            } else {
+              showResult(`Call failed: ${data.message}`, "error");
+            }
+          } catch (error) {
+            showResult(`Call failed: ${error.message}`, "error");
+          }
+        });
+
+      // Show result message
+      function showResult(message, type) {
+        const resultDiv = document.getElementById("result");
+        resultDiv.textContent = message;
+        resultDiv.className = "result " + type;
+        resultDiv.style.display = "block";
+
+        // Hide after 5 seconds
+        setTimeout(() => {
+          resultDiv.style.display = "none";
+        }, 5000);
+      }
+
+      // Initialize
+      getTenantInfo();
+    </script>
+  </body>
+</html>
