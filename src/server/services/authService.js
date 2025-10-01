@@ -20,7 +20,7 @@ const registerUser = async (userData, tenantId) => {
   try {
     // Check if user already exists
     const existingUser = await User.findOne({
-      where: { email: userData.email },
+      email: userData.email,
     });
 
     if (existingUser) {
@@ -28,10 +28,12 @@ const registerUser = async (userData, tenantId) => {
     }
 
     // Create user with tenant association
-    const user = await User.create({
+    const user = new User({
       ...userData,
       tenantId,
     });
+
+    await user.save();
 
     // Log registration event
     auditService.logEvent("USER_REGISTERED", user.id, tenantId, {
@@ -53,14 +55,8 @@ const loginUser = async (email, password) => {
   try {
     // Find user by email
     const user = await User.findOne({
-      where: { email },
-      include: [
-        {
-          model: Tenant,
-          as: "tenant",
-        },
-      ],
-    });
+      email: email,
+    }).populate("tenantId");
 
     if (!user) {
       throw new Error("Invalid credentials");

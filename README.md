@@ -40,7 +40,7 @@ Build a mini multi-tenant SaaS module that demonstrates ability to design secure
 ## 📋 Requirements
 
 - Node.js >= 14.x
-- PostgreSQL >= 12.x
+- MongoDB >= 4.x
 
 ## 🛠️ Setup Instructions
 
@@ -54,26 +54,62 @@ Build a mini multi-tenant SaaS module that demonstrates ability to design secure
 2. **Install dependencies**
 
    ```bash
+   npm run setup
+   ```
+
+   Or install manually:
+
+   ```bash
+   # Install backend dependencies
    npm install
+
+   # Install frontend dependencies
+   cd src/client
+   npm install
+   cd ../..
    ```
 
 3. **Set up the database**
 
-   - Create a PostgreSQL database named `voho_saas`
-   - Update the `.env` file with your database credentials
+   - Make sure MongoDB is running on your system
+   - Update the `.env` file with your MongoDB connection string
 
 4. **Configure environment variables**
 
    - Copy `.env.example` to `.env` and update values as needed
    - Make sure to change the `JWT_SECRET` in production
 
-5. **Run the application**
+5. **Development Workflow**
+
+   Start both frontend and backend in development mode:
+
+   ```bash
+   npm run dev:all
+   ```
+
+   Or start them separately:
+
+   ```bash
+   # In one terminal, start the backend
+   npm run dev
+
+   # In another terminal, start the frontend
+   npm run dev-client
+   ```
+
+6. **Build the frontend**
+
+   ```bash
+   npm run build-client
+   ```
+
+7. **Run the application**
 
    ```bash
    npm start
    ```
 
-6. **Run tests**
+8. **Run tests**
    ```bash
    npm test
    ```
@@ -97,6 +133,25 @@ You can also run the application using Docker:
 ### Multi-Tenant Architecture
 
 The application uses a shared database with shared schema approach. Each tenant is identified by a unique subdomain, and all data is scoped to the tenant through the tenant ID. This approach allows for efficient resource utilization while maintaining data isolation.
+
+### Project Structure
+
+The application follows a modern full-stack architecture with clearly separated frontend and backend directories:
+
+```
+src/
+├── client/          # Frontend (React application)
+└── server/          # Backend (Node.js + Express)
+```
+
+### Frontend Architecture
+
+The frontend is built with Create React App and includes:
+
+- Responsive design that works on mobile and desktop
+- Beautiful UI with gradient backgrounds and smooth animations
+- Tab-based navigation between registration, login, and call functionality
+- Real-time feedback for user actions
 
 ### Security Implementation
 
@@ -231,7 +286,7 @@ npm test
 
 ## 🌐 Frontend Interface
 
-The application includes a simple frontend interface accessible at:
+The application includes a modern React frontend interface accessible at:
 
 - http://localhost:3000
 
@@ -240,6 +295,7 @@ The frontend demonstrates:
 - Tenant identification based on subdomain
 - User registration and login
 - Making test calls through the Vapi integration
+- Beautiful, responsive design with tab-based navigation
 
 To test with different tenants, you can:
 

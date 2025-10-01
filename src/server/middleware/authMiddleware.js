@@ -22,14 +22,13 @@ const protect = async (req, res, next) => {
     );
 
     // Get user from token
-    const user = await User.findByPk(decoded.id, {
-      include: [
-        {
-          model: Tenant,
-          as: "tenant",
-        },
-      ],
-    });
+    const user = await User.findById(decoded.id).populate("tenantId");
+
+    if (user) {
+      // Get tenant from user
+      const tenant = await Tenant.findById(user.tenantId);
+      user.tenant = tenant;
+    }
 
     if (!user) {
       return res

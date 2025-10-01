@@ -4,7 +4,7 @@ const createTenant = async (tenantData) => {
   try {
     // Check if tenant with this subdomain already exists
     const existingTenant = await Tenant.findOne({
-      where: { subdomain: tenantData.subdomain },
+      subdomain: tenantData.subdomain,
     });
 
     if (existingTenant) {
@@ -12,7 +12,8 @@ const createTenant = async (tenantData) => {
     }
 
     // Create tenant
-    const tenant = await Tenant.create(tenantData);
+    const tenant = new Tenant(tenantData);
+    await tenant.save();
     return tenant;
   } catch (error) {
     throw new Error(error.message);
@@ -22,7 +23,8 @@ const createTenant = async (tenantData) => {
 const getTenantBySubdomain = async (subdomain) => {
   try {
     const tenant = await Tenant.findOne({
-      where: { subdomain, isActive: true },
+      subdomain: subdomain,
+      isActive: true,
     });
     return tenant;
   } catch (error) {
@@ -32,18 +34,17 @@ const getTenantBySubdomain = async (subdomain) => {
 
 const updateTenantBranding = async (tenantId, brandingData) => {
   try {
-    const tenant = await Tenant.findByPk(tenantId);
+    const tenant = await Tenant.findById(tenantId);
     if (!tenant) {
       throw new Error("Tenant not found");
     }
 
     // Update branding fields
-    const updatedTenant = await tenant.update({
-      logoUrl: brandingData.logoUrl,
-      primaryColor: brandingData.primaryColor,
-      secondaryColor: brandingData.secondaryColor,
-    });
+    tenant.logoUrl = brandingData.logoUrl;
+    tenant.primaryColor = brandingData.primaryColor;
+    tenant.secondaryColor = brandingData.secondaryColor;
 
+    const updatedTenant = await tenant.save();
     return updatedTenant;
   } catch (error) {
     throw new Error(error.message);

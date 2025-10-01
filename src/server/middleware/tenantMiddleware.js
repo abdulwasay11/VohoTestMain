@@ -14,7 +14,8 @@ const extractTenantFromSubdomain = async (req, res, next) => {
 
     // Find tenant by subdomain
     const tenant = await Tenant.findOne({
-      where: { subdomain, isActive: true },
+      subdomain: subdomain,
+      isActive: true,
     });
 
     if (!tenant) {

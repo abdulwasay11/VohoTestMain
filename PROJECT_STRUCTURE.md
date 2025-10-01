@@ -1,117 +1,124 @@
 # Project Structure
 
+This project follows a modern full-stack architecture with clearly separated frontend and backend directories.
+
+## Directory Structure
+
 ```
-VohoTest/
-├── ARCHITECTURE.md                 # Detailed architecture documentation
-├── README.md                       # Project overview and setup instructions
-├── PROJECT_STRUCTURE.md            # This file
-├── package.json                    # Node.js dependencies and scripts
-├── package-lock.json               # Locked dependency versions
-├── .env.example                    # Example environment variables
-├── .env                            # Environment variables (gitignored)
-├── .gitignore                      # Git ignored files
-├── Dockerfile                      # Docker configuration
-├── docker-compose.yml             # Docker Compose configuration
-├── jest.config.js                 # Jest testing configuration
+.
 ├── src/
-│   ├── server.js                  # Main application entry point
-│   ├── config/
-│   │   └── database.js            # Database configuration
-│   ├── models/
-│   │   ├── index.js               # Model associations
-│   │   ├── Tenant.js              # Tenant model
-│   │   └── User.js                # User model
-│   ├── controllers/
-│   │   ├── authController.js      # Authentication controller
-│   │   ├── tenantController.js    # Tenant controller
-│   │   ├── vapiController.js      # Vapi integration controller
-│   │   ├── dashboardController.js # Dashboard controller
-│   │   └── auditController.js     # Audit logging controller
-│   ├── services/
-│   │   ├── authService.js         # Authentication service
-│   │   ├── tenantService.js       # Tenant service
-│   │   ├── vapiService.js         # Vapi mock service
-│   │   └── auditService.js        # Audit logging service
-│   ├── routes/
-│   │   ├── authRoutes.js          # Authentication routes
-│   │   ├── tenantRoutes.js        # Tenant routes
-│   │   ├── vapiRoutes.js          # Vapi integration routes
-│   │   ├── dashboardRoutes.js     # Dashboard routes
-│   │   └── auditRoutes.js         # Audit logging routes
-│   ├── middleware/
-│   │   ├── tenantMiddleware.js    # Tenant identification middleware
-│   │   └── authMiddleware.js      # Authentication middleware
-│   └── utils/
-├── public/
-│   └── index.html                 # Simple frontend interface
-├── tests/
-│   ├── auth.test.js               # Authentication tests
-│   ├── tenant.test.js             # Tenant tests
-│   ├── vapi.test.js               # Vapi integration tests
-│   ├── dashboard.test.js          # Dashboard tests
-│   └── manualTest.js              # Manual test script
-├── scripts/
-│   └── init-db.js                 # Database initialization script
-└── docs/
+│   ├── client/                 # Frontend (React application)
+│   │   ├── public/             # Public assets
+│   │   ├── src/                # React source code
+│   │   │   ├── components/     # Reusable UI components
+│   │   │   ├── pages/          # Page components
+│   │   │   ├── hooks/          # Custom React hooks
+│   │   │   ├── contexts/       # React context providers
+│   │   │   ├── styles/         # CSS/SCSS styles
+│   │   │   ├── utils/          # Utility functions
+│   │   │   ├── App.js          # Main App component
+│   │   │   ├── index.js        # Entry point
+│   │   │   └── ...
+│   │   ├── package.json        # Frontend dependencies
+│   │   └── ...
+│   │
+│   └── server/                 # Backend (Node.js + Express)
+│       ├── controllers/        # Request handlers
+│       ├── models/             # Database models (Mongoose)
+│       ├── routes/             # API routes
+│       ├── services/           # Business logic
+│       ├── middleware/         # Custom middleware
+│       ├── config/             # Configuration files
+│       ├── utils/              # Utility functions
+│       └── server.js           # Server entry point
+│
+├── package.json                # Root package.json (backend dependencies)
+├── README.md
+└── ...
 ```
 
-## Key Components
+## Frontend (React)
 
-### Backend (src/)
-- **server.js**: Main Express.js application
-- **config/**: Configuration files (database)
-- **models/**: Sequelize models for database entities
-- **controllers/**: Request handlers for API endpoints
-- **services/**: Business logic implementation
-- **routes/**: API route definitions
-- **middleware/**: Custom middleware functions
-- **utils/**: Utility functions
+The frontend is built with Create React App and follows a component-based architecture:
 
-### Frontend (public/)
-- **index.html**: Simple frontend interface demonstrating the functionality
+- **Framework**: React with Create React App
+- **State Management**: Built-in React state and Context API
+- **Styling**: CSS Modules / Styled Components (depending on preference)
+- **Routing**: React Router (if implemented)
+- **Build Tool**: Webpack (via react-scripts)
 
-### Testing (tests/)
-- **Unit/Integration tests**: Automated tests for all major components
-- **manualTest.js**: Script for manual testing
+To run the frontend:
 
-### Documentation
-- **README.md**: Project overview and setup instructions
-- **ARCHITECTURE.md**: Detailed architecture documentation
-- **PROJECT_STRUCTURE.md**: This file
+```bash
+cd src/client
+npm start
+```
 
-### Deployment
-- **Dockerfile**: Container configuration
-- **docker-compose.yml**: Multi-container setup
-- **.env**: Environment variables
-- **.gitignore**: Git ignored files
+## Backend (Node.js + Express)
 
-## Design Patterns Used
+The backend is built with Node.js and Express, using MongoDB as the database:
 
-### MVC Architecture
-- **Models**: Data structure and database interactions
-- **Views**: Frontend interface (simple HTML)
-- **Controllers**: Request handling and response generation
+- **Framework**: Express.js
+- **Database**: MongoDB with Mongoose ODM
+- **Authentication**: JWT-based authentication
+- **Structure**: MVC-like architecture with controllers, models, and services
+- **Middleware**: Custom middleware for authentication, error handling, etc.
 
-### Service Layer
-Business logic is separated into service classes to maintain clean controllers and enable reusability.
+To run the backend:
 
-### Middleware Pattern
-Custom middleware for tenant identification and authentication to ensure proper request handling.
+```bash
+npm start
+```
 
-### Singleton Pattern
-Services like audit logging and Vapi integration are implemented as singletons for consistent state management.
+## Development Workflow
 
-## File Naming Conventions
+1. **Install dependencies**:
 
-- **PascalCase** for class names and constructors
-- **camelCase** for variables and functions
-- **kebab-case** for file names
-- **UPPERCASE** for constants
+   ```bash
+   # Install backend dependencies
+   npm install
 
-## Code Organization Principles
+   # Install frontend dependencies
+   cd src/client
+   npm install
+   cd ../..
+   ```
 
-1. **Separation of Concerns**: Each module has a single responsibility
-2. **Modularity**: Components are loosely coupled and highly cohesive
-3. **Scalability**: Structure allows for easy extension
-4. **Maintainability**: Clear organization makes code easy to understand and modify
-5. **Testability**: Modular structure facilitates unit testing
+2. **Run in development mode**:
+
+   ```bash
+   # Run backend server
+   npm run dev
+
+   # In a separate terminal, run frontend
+   cd src/client
+   npm start
+   ```
+
+3. **Build for production**:
+
+   ```bash
+   # Build frontend
+   npm run build-client
+
+   # Run production server
+   npm start
+   ```
+
+## Environment Variables
+
+The application uses environment variables for configuration:
+
+- **Backend**: Variables in root `.env` file
+- **Frontend**: Variables in `src/client/.env` file (if needed)
+
+## Data Flow
+
+1. Frontend makes API requests to backend
+2. Backend routes direct requests to appropriate controllers
+3. Controllers use services for business logic
+4. Services interact with MongoDB through Mongoose models
+5. Backend returns JSON responses to frontend
+6. Frontend updates UI based on responses
+
+This separation allows for independent development of frontend and backend, easier testing, and better scalability.

@@ -2,20 +2,29 @@
   "name": "vohotest",
   "version": "1.0.0",
   "description": "Multi-tenant SaaS module for Voho technical test",
-  "main": "src/server.js",
+  "main": "src/server/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
+    "start": "node src/server/server.js",
+    "dev": "nodemon src/server/server.js",
+    "dev:all": "node dev.js",
+    "setup": "node setup.js",
     "test": "jest",
+    "test:structure": "node test-structure.js",
     "test:watch": "jest --watch",
-    "init-db": "node scripts/init-db.js"
+    "test:mongo": "node src/server/tests/mongoTest.js",
+    "init-db": "node scripts/init-db.js",
+    "build-client": "cd src/client && npm run build",
+    "build": "node build.js",
+    "postinstall": "cd src/client && npm install",
+    "serve": "node src/server/server.js",
+    "dev-client": "cd src/client && npm start"
   },
   "keywords": [
     "saas",
     "multi-tenant",
     "nodejs",
     "express",
-    "postgresql"
+    "mongodb"
   ],
   "author": "Voho Engineering",
   "license": "MIT",
@@ -26,8 +35,7 @@
     "helmet": "^7.1.0",
     "bcryptjs": "^2.4.3",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.11.5",
-    "sequelize": "^6.37.3",
+    "mongoose": "^8.0.0",
     "socket.io": "^4.7.5",
     "winston": "^3.13.0",
     "axios": "^1.7.4"

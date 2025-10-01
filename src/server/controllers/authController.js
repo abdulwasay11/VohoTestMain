@@ -7,7 +7,7 @@ const register = async (req, res) => {
     const { email, password, firstName, lastName, subdomain } = req.body;
 
     // Find tenant by subdomain
-    const tenant = await Tenant.findOne({ where: { subdomain } });
+    const tenant = await Tenant.findOne({ subdomain: subdomain });
 
     if (!tenant) {
       return res.status(404).json({ message: "Tenant not found" });
@@ -27,7 +27,7 @@ const register = async (req, res) => {
         firstName: user.firstName,
         lastName: user.lastName,
         role: user.role,
-        tenantId: user.tenantId,
+        tenantId: user.tenantId.toString(),
       },
       token,
     });
@@ -52,7 +52,7 @@ const login = async (req, res) => {
         firstName: user.firstName,
         lastName: user.lastName,
         role: user.role,
-        tenantId: user.tenantId,
+        tenantId: user.tenantId.toString(),
       },
       token,
     });
